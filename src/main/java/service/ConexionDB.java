@@ -13,39 +13,6 @@ public class ConexionDB {
     // Guardamos la conexion activa
     private static Connection conexion;
 
-
-    /**
-     * Conexión con SQLite
-     *
-     * @return
-     * @throws SQLException
-     * @throws ConcesionarioException
-     */
-    public static Connection conectarSQLite() throws SQLException, ConcesionarioException {
-
-        // Obtenemos el lector del archivo config.properties
-        PropertiesReader p = PropertiesReader.getInstance();
-
-        // Recuperamos la dirección de conexión de SQLite
-        String url = p.get("sqlite.url");
-
-        // Comprobamos que la dirección exista y no esté vacía
-        if (url == null || url.isBlank()) {
-            throw new ConcesionarioException(
-                    "No se ha encontrado sqlite.url en config.properties"
-            );
-        }
-
-        // Cerramos cualquier conexión anterior antes de abrir una nueva
-        cerrarConexion();
-
-        // Establecemos la conexión con SQLite.
-        conexion = DriverManager.getConnection(url);
-
-        // Devolvemos la conexión establecida.
-        return conexion;
-    }
-
     /**
      * Conexión con MySQL
      *
